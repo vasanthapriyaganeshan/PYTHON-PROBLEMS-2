@@ -1,0 +1,50 @@
+1) Max Sum Subarray of Size K
+
+class Solution:
+    def maxSubarraySum(self, arr, k):
+        window_sum = sum(arr[:k])
+        max_sum = window_sum
+
+        for i in range(k, len(arr)):
+            window_sum = window_sum + arr[i] - arr[i-k]
+            max_sum = max(max_sum, window_sum)
+
+        return max_sum
+
+
+
+2) Maximum Element in Every Window of Size K
+
+from collections import deque
+
+class Solution:
+    def maxSlidingWindow(self, nums, k):
+        dq = deque()
+        result = []
+
+        for i in range(len(nums)):
+            while dq and dq[0] <= i - k:
+                dq.popleft()
+
+            while dq and nums[dq[-1]] <= nums[i]:
+                dq.pop()
+
+            dq.append(i)
+
+            if i >= k - 1:
+                result.append(nums[dq[0]])
+
+        return result
+
+3) Minimum Difference Between Highest and Lowest of K Scores
+
+class Solution:
+    def minimumDifference(self, nums, k):
+        nums.sort()
+        ans = float('inf')
+
+        for i in range(len(nums) - k + 1):
+            diff = nums[i + k - 1] - nums[i]
+            ans = min(ans, diff)
+
+        return ans
